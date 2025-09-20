@@ -108,18 +108,27 @@
     }
 
     document.querySelectorAll('.Agregar').forEach(button => {
-        button.addEventListener('click', function (event) {
-            event.preventDefault();
+    button.addEventListener('click', function (event) {
+        event.preventDefault();
 
-            const id_Producto = button.getAttribute('data-id');
-            const contenedor = button.closest('.Producto');
-            const Nombre_Producto = contenedor.querySelector('.Nombre').textContent;
-            const Precio_Producto = parseFloat(contenedor.querySelector('.Precio').textContent.replace('$', ''));
-            const Imagen_Producto = contenedor.querySelector('img').getAttribute('src');
+        const id_Producto = button.getAttribute('data-id');
+        const contenedor = button.closest('.Producto');
+        const Nombre_Producto = contenedor.querySelector('.Nombre').textContent;
+        const Precio_Producto = parseFloat(contenedor.querySelector('.Precio').textContent.replace('$', ''));
+        const Imagen_Producto = contenedor.querySelector('img').getAttribute('src');
 
-            agregarProducto(id_Producto, Nombre_Producto, Precio_Producto, Imagen_Producto);
-        });
+        agregarProducto(id_Producto, Nombre_Producto, Precio_Producto, Imagen_Producto);
+
+        let msg = document.getElementById("mensajeCarrito");
+        if (msg) {
+            msg.style.display = "block";
+            setTimeout(() => {
+                msg.style.display = "none";
+            }, 2000);
+        }
     });
+});
+
 
     let deseos = JSON.parse(localStorage.getItem('listaDeseos')) || [];
 
@@ -193,14 +202,22 @@
     }
 
     document.querySelectorAll('.Favorito').forEach(boton => {
-        boton.addEventListener('click', function (e) {
-            e.preventDefault();
-            const id = boton.getAttribute('data-id');
-            const nombre = boton.closest('.Producto').querySelector('.Nombre').textContent;
-            const precio = parseFloat(boton.closest('.Producto').querySelector('.Precio').textContent.replace('$', ''));
-            const imagen = boton.closest('.Producto').querySelector('img').src;
+    boton.addEventListener('click', function (e) {
+        e.preventDefault();
+        const id = boton.getAttribute('data-id');
+        const nombre = boton.closest('.Producto').querySelector('.Nombre').textContent;
+        const precio = parseFloat(boton.closest('.Producto').querySelector('.Precio').textContent.replace('$', ''));
+        const imagen = boton.closest('.Producto').querySelector('img').src;
+
+        boton.classList.toggle("activo");
+
+        if (boton.classList.contains("activo")) {
             agregarADeseos(id, nombre, precio, imagen);
-        });
+        } else {
+            eliminarDeseo(id);
+        }
     });
+});
+
 
     actualizarListaDeseos();

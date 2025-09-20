@@ -382,3 +382,36 @@ button{
 .footer p {
         margin: 0; 
 }
+
+#mensajeCarrito {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: linear-gradient(90deg, #00c9a7, #00d4ff, #1e90ff);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    z-index: 2000;
+    animation: fadeInOut 2s ease forwards;
+}
+
+@keyframes fadeInOut {
+    0% { opacity: 0; transform: translateY(20px); }
+    10% { opacity: 1; transform: translateY(0); }
+    90% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(20px); }
+}
+
+
+.Favorito svg {
+    fill: gray;
+    transition: fill 0.3s ease;
+}
+
+.Favorito.activo svg {
+    fill: red;
+}
+
