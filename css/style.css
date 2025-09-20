@@ -1,0 +1,384 @@
+*{
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+}
+
+.Menú {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 40px;
+        height: 80px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+
+    
+        background: linear-gradient(90deg, #00c9a7, #00d4ff, #1e90ff);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.Menú a {
+        text-decoration: none;
+        color: white;
+        font-weight: bold;
+        font-size: 16px;
+        letter-spacing: 1px;
+        transition: color 0.3s ease;
+}
+
+.Menú a:hover {
+        color: #ffd700; 
+}
+
+    .Enlaces{
+        display: flex;
+        font-weight: 900;
+        gap: 20px;
+        margin-left: 24px;
+}
+.logo {
+        height: 50px;         
+        width: auto;          
+        margin-right: 20px;   
+        display: flex;
+        align-items: center;
+}
+    
+.Iconos{
+        display: flex;
+        gap: 30px;
+        margin-left: 40px;
+}
+
+.Iconos svg {
+        fill: white;
+        transition: transform 0.3s ease, fill 0.3s ease;
+        cursor: pointer;
+}
+
+.Iconos svg:hover {
+        transform: scale(1.2);
+        fill: #ffd700;
+}
+
+.Redes{
+        background-color: white;
+        align-items: center;
+        display: flex;
+        padding: 0 610px 0 610px;
+}
+
+.Slider {
+        position: relative;
+        max-width: 100vw;
+}
+
+.Contenedor {
+        margin-top: 90px; 
+}
+
+.VideoSeccion {
+        padding: 40px 20px;
+        background-color: #f5f5f5;
+        text-align: center;
+}
+
+.VideoSeccion h2 {
+        font-size: 28px;
+        margin-bottom: 20px;
+        color: #111;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.video-estilo {
+        width: 90%;
+        max-width: 900px;
+        height: auto;
+        border-radius: 12px;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+        transition: transform 0.3s ease;
+}
+
+.video-estilo:hover {
+        transform: scale(1.02);
+}
+
+.Elementos .Productos {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 40px;
+        padding: 20px;
+}
+
+.Productos {
+        text-align: center;
+        background-color: #fff;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        border-radius: 10px;
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start; 
+        height: 100%;
+}
+
+.Productos:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.Productos img {
+        width: 200px;
+        height: 200px;
+        border-radius: 10px;
+        margin-bottom: 15px;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+}
+
+.Productos img:hover {
+        transform: scale(1.1);
+}
+
+.Productos h3 {
+        font-size: 18px;
+        color: #333;
+        font-weight: bold;
+        margin: 10px 0;
+}
+
+.Productos p {
+        font-size: 16px;
+        color: #000; 
+        font-weight: 600;
+        margin: 10px 0;
+}
+
+.Productos .Producto-text {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start; 
+        height: 100%;
+}
+
+.Redes-Sociales {
+    display: flex;
+    justify-content: center; 
+    margin: 20px 0; 
+}
+
+.Redes {
+    display: flex;
+    gap: 20px; 
+}
+
+.Redes svg {
+    cursor: pointer;
+    transition: transform 0.2s ease, fill 0.3s ease;
+    fill: #000;
+} 
+
+.Redes svg:hover {
+    transform: scale(1.2); 
+    fill: #007bff; 
+}
+
+.Producto {
+    position: relative;
+}
+
+.Favorito {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.Busqueda{
+    align-items: center;
+    gap: 20px;
+    display: flex;
+    padding: 0 100px 0 100px;
+}
+
+.Busqueda input{
+    width: 200px;
+    height: 24px;
+    border-radius: 12px;
+    border-color: black;
+}
+
+.Navegación {
+    display: flex;
+    column-gap: 16px;
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+}
+
+.Navegación a {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: black;
+    opacity: 0.75;
+    transition: opacity ease 250ms;
+}
+
+.Navegación a:hover {
+    opacity: 1;
+}
+
+.Abrir-Modal{
+    background: #1e90ff;
+    border: none;
+    cursor: pointer;
+}
+
+.Abrir-Deseos{
+    background: #1e90ff;
+    border: none;
+    cursor: pointer;
+}
+
+.Modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 64px;
+    width: 100%;
+    height: 100%;
+    font-weight: 900;
+    background-color: rgba(255, 255, 255, 0.6);
+}
+
+.Items {
+    background-color: white;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid black;
+    width: 80%;
+    max-width: 500px;
+    text-align: center;
+}
+
+.Cerrar {
+    color: black;
+    float: right;
+    font-size: 50px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.Cerrar:hover,
+.Cerrar:focus {
+    color: black;
+    text-decoration: none;
+}
+
+button{
+    border-radius: 8px;
+    font-weight: 800;
+}
+
+.cantidad-contenedor {
+    gap: 20px;
+    align-items: center;
+    border-radius: 8px;
+}
+
+.cantidad-contenedor button {
+    background-color: #00d4ff;
+    color:black;
+    border: none;
+    padding: 4px 8px;
+    font-size: 12px;
+    gap: 20px;
+    border-radius: 12px;
+}
+
+.cantidad-contenedor button:hover {
+    background-color: #00d4ff; 
+}
+
+.cantidad-contenedor input {
+    width: 50px;
+    text-align: center;
+    border: none;
+    font-size: 12px;
+    background-color: white;
+    border-radius: 16px;
+    font-weight: 900;
+    padding: 6px 12px;
+}
+
+.Compras {
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 100%;
+    width: 330px;
+    background-color: white;
+    padding: 20px;
+    box-shadow: -2px 0 5px rgba(0,0,0,0.4);
+}
+
+#Items {
+    list-style: none;
+    padding: 0;        
+    margin: 0;
+}
+
+#Items li button {
+    padding: 4px 8px;
+    font-size: 12px;
+    background-color: white;
+    margin-left: 10px;
+    color: black;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#Items li button:hover {
+    background-color: #00d4ff; 
+}
+
+#Deseos-Modal h2 {
+    text-align: center;
+}
+
+.Lista-Deseos {
+    width: 100%; 
+    padding: 20px; 
+    box-sizing: border-box; 
+    text-align: center; 
+    margin-top: 20px;
+}
+
+.footer {
+        background: linear-gradient(90deg, #00c9a7, #00d4ff, #1e90ff); 
+        padding: 25px;  
+        text-align: center;
+        color: white;
+        font-size: 20px;
+        margin-top: 30px;
+        width: 100%; 
+}
+
+.footer p {
+        margin: 0; 
+}
